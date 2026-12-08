@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sembada Training Center</title>
+<meta name="claude:search" content="Situs pratinjau sebuah penyedia pelatihan dan sertifikasi kerja berbasis Yogyakarta. Pengunjung bisa mencari program K3, operator dan mekanik alat berat, pelatihan korporat dan kelas mahasiswa, melihat harga dan jadwal, lalu mengisi formulir daftar, penawaran in-house atau kemitraan. Tampilan kuning alat berat dengan gambar ekskavator, mirip situs lembaga pelatihan kerja.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Pelatihan dan sertifikasi kerja di Yogyakarta: K3, operator dan mekanik alat berat, korporat, dan kelas mahasiswa. Publik atau in-house, offline atau online.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffc21a'/%3E%3Cpath d='M8 22h16v3H8zM11 12h10l2 8H9z' fill='%2315140f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lugas, teknis, meyakinkan seperti papan pengumuman balai latihan kerja
+   IDEA: papan jadwal dan rambu K3 di bengkel alat berat
+   PICTURE: ekskavator kuning di panel gelap dengan tiket batch terdekat
+   COLOUR and TYPE: kuning alat berat, hitam aspal, kertas putih, aksen merah sinyal; Archivo lebar dan sempit
+   LAYOUT: pita kuning penuh di atas, katalog berfilter, pita gelap untuk alat berat, formulir satu kolom */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ee,#14130f);--card:light-dark(#fff,#1e1c16);--ink:light-dark(#15140f,#f2eee2);
+--mut:light-dark(#5a564b,#b3ac99);--line:light-dark(#dcd6c7,#38352b);--y:#ffc21a;--yd:#e0a500;
+--dk:#15140f;--red:light-dark(#c8391a,#ff6b47);--soft:light-dark(#fff6d6,#2a2412)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:88%;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800}h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em}a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mut);max-width:62ch}
+.top{background:var(--dk);color:#e9e4d6;font-size:13px;padding:7px max(5vw,16px);display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.top b{color:var(--y)}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:80%;font-size:20px;text-decoration:none;white-space:nowrap}
+.logo i{width:34px;height:34px;border-radius:7px;background:var(--y);display:grid;place-items:center}
+.menu{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}.menu a{text-decoration:none;font-size:15px;font-weight:500}.menu a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--dk);background:var(--dk);color:#fff;font:600 15px Archivo,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.y{background:var(--y);color:var(--dk);border-color:var(--y)}.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.burger{display:none;margin-left:auto;background:none;border:2px solid var(--ink);color:var(--ink);border-radius:8px;min-height:44px;padding:0 14px;font:600 15px Archivo,sans-serif}
+.hero{background:var(--y);color:var(--dk)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{color:#3b3420}
+.search{display:flex;gap:8px;margin:22px 0 14px;background:#fff;border-radius:10px;padding:6px;border:2px solid var(--dk)}
+.search input{flex:1;border:0;font:16px Archivo,sans-serif;padding:0 10px;background:transparent;color:var(--dk);min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--dk);background:transparent;color:var(--dk);border-radius:99px;padding:8px 14px;font:600 14px Archivo,sans-serif;cursor:pointer;min-height:40px}
+.chip:hover,.chip.on{background:var(--dk);color:var(--y)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.facts div{border-top:3px solid var(--dk);padding-top:8px;font-size:14px}.facts b{display:block;font-size:20px;font-stretch:85%}
+.pic{background:var(--dk);border-radius:14px;position:relative;aspect-ratio:5/4;overflow:hidden}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.ticket{position:absolute;left:5%;top:6%;background:#fff;color:var(--dk);border-radius:10px;padding:12px 14px;max-width:62%;box-shadow:0 8px 24px #0006;font-size:13px}
+.ticket b{display:block;font-size:17px;font-stretch:85%}.ticket span{color:#6a6350}
+.arm{transform-origin:258px 214px;animation:dig 5s ease-in-out infinite}
+@keyframes dig{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+@media(prefers-reduced-motion:reduce){.arm{animation:none}html{scroll-behavior:auto}}
+.tape{height:14px;background:repeating-linear-gradient(-45deg,var(--dk) 0 14px,var(--y) 14px 28px)}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:28px}
+.svc div{background:var(--card);padding:22px}.svc p{color:var(--mut);font-size:15px;margin:0}
+.svc svg{width:30px;height:30px;margin-bottom:10px;stroke:var(--ink);fill:none;stroke-width:2}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0 18px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 14px;font:600 14px Archivo,sans-serif;cursor:pointer;white-space:nowrap;min-height:42px}
+.tab.on{background:var(--dk);color:var(--y);border-color:var(--dk)}
+select,input,textarea{font:16px Archivo,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+.bar select{width:auto}.bar input{flex:1;min-width:200px}
+.count{font-size:14px;color:var(--mut);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card .cat{font-size:13px;color:var(--mut)}.card h3{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:5px}.tag{font-size:12.5px;padding:3px 8px;border-radius:5px;background:var(--soft);white-space:nowrap}
+.meta{font-size:14px;color:var(--mut)}
+.price{font-size:20px;font-weight:800;font-stretch:85%;margin-top:auto;white-space:nowrap}.price small{font-size:13px;font-weight:500;color:var(--mut);font-stretch:100%}
+.card .act{display:flex;gap:8px}.card .btn{min-height:40px;font-size:14px;padding:0 12px;flex:1}
+.empty{padding:30px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--mut)}
+.dark{background:var(--dk);color:#f2eee2}.dark .lead,.dark .meta{color:#c2bba6}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.path{border:1px solid #3a372d;border-radius:12px;padding:22px;background:#1e1c16;display:flex;flex-direction:column;gap:10px}
+.path .who{color:var(--y);font-size:14px;font-weight:600}.path ol{margin:0;padding-left:20px;color:#d6d0bd;font-size:15px}
+.path .price{color:#fff}
+.mods{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.mods span{border:1px solid #4a463a;border-radius:6px;padding:6px 10px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}td.n,th.n{text-align:right;white-space:nowrap}
+.st{font-size:12.5px;padding:3px 8px;border-radius:5px;background:var(--soft);white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0}.steps li{counter-increment:s;padding:0 0 16px 46px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--y);color:var(--dk);display:grid;place-items:center;font-weight:800}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.calc{background:var(--soft);border-radius:10px;padding:14px;font-size:15px}.calc b{font-size:22px;font-stretch:85%;white-space:nowrap}
+.ok{display:none;background:var(--soft);border-radius:10px;padding:14px;font-size:15px}.ok.show{display:block}
+.ok pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;margin:8px 0;background:var(--card);padding:10px;border-radius:8px}
+.legal td:first-child{font-weight:600;width:34%}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.ph{aspect-ratio:4/3;border-radius:10px;background:var(--soft) center/cover no-repeat;display:flex;align-items:flex-end;padding:10px;font-size:13px;color:var(--mut);border:1px solid var(--line)}
+.mitra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.mitra div{border:1px dashed var(--line);border-radius:10px;padding:16px;font-size:14px;color:var(--mut)}.mitra b{display:block;color:var(--ink);font-size:15px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600;font-size:17px;min-height:30px}details p{color:var(--mut);margin:10px 0 0}
+dialog{border:0;border-radius:14px;padding:0;max-width:640px;width:calc(100% - 24px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#000a}.dh{background:var(--y);color:var(--dk);padding:20px 22px}.db{padding:20px 22px}.db ul{padding-left:20px;margin:6px 0 14px}
+.x{float:right;background:none;border:0;font-size:26px;cursor:pointer;color:var(--dk);min-width:44px;min-height:44px}
+footer{background:var(--dk);color:#c9c2ad;font-size:14px}footer .fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+footer h3{color:#fff;font-size:15px}footer a{display:block;text-decoration:none;padding:3px 0}.fine{border-top:1px solid #38352b;margin-top:28px;padding-top:16px;font-size:13px}
+.note{font-size:13px;color:var(--mut)}
+@media(max-width:980px){.menu{display:none}.menu.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:12px max(5vw,16px) 18px;border-bottom:1px solid var(--line)}.burger{display:inline-flex;align-items:center}.nav>.btn{display:none}.paths,.svc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mitra{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .fg{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.hgrid,.two{grid-template-columns:minmax(0,1fr)}.paths,.svc,.gal{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.pic{aspect-ratio:4/3}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);white-space:normal}.stack td:empty{display:none}.stack td.n{text-align:start}footer .fg{grid-template-columns:1fr}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="top"><span><b>Halaman pratinjau.</b> Pendaftaran belum dibuka.</span><span>Senin sampai Jumat 08.00–16.00 WIB · Sabtu 08.00–12.00 WIB</span></div>
+<header><nav class="nav" aria-label="Menu utama">
+ <a class="logo" href="#beranda"><i><svg width="20" height="20" viewBox="0 0 32 32"><path d="M4 24h24v4H4zM9 10h14l3 11H6z" fill="#15140f"/></svg></i>Sembada Training</a>
+ <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+ <div class="menu" id="menu">
+  <a href="#program">Program</a><a href="#alat-berat">Alat berat</a><a href="#jadwal">Jadwal</a><a href="#in-house">In-house</a><a href="#mitra">Mitra</a><a href="#tentang">Tentang</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a>
+ </div>
+ <a class="btn y" href="#daftar">Daftar</a>
+</nav></header>
+
+<main>
+<section class="band hero" id="beranda"><div class="wrap hgrid">
+ <div>
+  <h1>Pelatihan dan sertifikasi kerja di Jogja, untuk perorangan dan perusahaan.</h1>
+  <p class="lead">K3 Kemnaker dan BNSP, operator dan mekanik alat berat, pelatihan korporat, sampai kelas sertifikasi untuk mahasiswa. Ikut kelas publik atau undang kami ke tempat Anda, offline maupun online.</p>
+  <form class="search" role="search" id="hsearch" style="padding:6px;gap:8px;border-radius:10px;display:flex">
+   <input id="hq" type="search" placeholder="Cari program, misalnya forklift atau AK3U" aria-label="Cari program">
+   <button class="btn" type="submit">Cari</button>
+  </form>
+  <div class="chips" id="hchips"></div>
+  <div class="facts">
+   <div><b>4 format kelas</b>Publik, in-house, online, blended</div>
+   <div><b id="fcount">Program</b>Dengan harga terbuka</div>
+   <div><b>Sertifikat jelas</b>Penerbitnya kami sebutkan di tiap program</div>
+  </div>
+ </div>
+ <div class="pic" aria-hidden="true">
+  <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+   <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a261b"/><stop offset="1" stop-color="#15140f"/></linearGradient>
+   <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd24d"/><stop offset="1" stop-color="#e0a500"/></linearGradient></defs>
+   <rect width="400" height="320" fill="url(#sky)"/>
+   <circle cx="330" cy="70" r="34" fill="#ffc21a" opacity=".16"/>
+   <path d="M0 262 Q120 246 230 258 T400 250 V320 H0Z" fill="#3a3324"/>
+   <path d="M0 280 Q140 268 260 278 T400 272 V320 H0Z" fill="#2a2418"/>
+   <path d="M300 262 q30 -22 70 -6 l14 12z" fill="#5a4a2c"/>
+   <g>
+    <rect x="96" y="232" width="190" height="34" rx="17" fill="#1b1a15" stroke="#4a463a" stroke-width="3"/>
+    <g fill="#4a463a"><circle cx="118" cy="249" r="9"/><circle cx="152" cy="249" r="7"/><circle cx="190" cy="249" r="7"/><circle cx="228" cy="249" r="7"/><circle cx="264" cy="249" r="9"/></g>
+    <rect x="150" y="214" width="90" height="20" fill="#2b2a22"/>
+    <path d="M116 214 V170 Q116 160 126 160 H236 Q262 160 262 186 V214Z" fill="url(#bd)"/>
+    <path d="M116 200 H262 V214 H116Z" fill="#c48f00"/>
+    <path d="M128 168 h48 v32 h-48z" fill="#1d2a2e"/><path d="M132 172 h18 v24 h-18z" fill="#3f5a60" opacity=".8"/>
+    <rect x="96" y="176" width="22" height="34" rx="4" fill="#e0a500"/>
+    <g class="arm">
+     <path d="M246 186 L318 108 L332 118 L262 200Z" fill="url(#bd)"/>
+     <path d="M318 108 L360 150 L348 160 L310 122Z" fill="#ffc21a"/>
+     <path d="M356 148 l22 10 l-6 34 q-18 6 -34 -6 l10 -26z" fill="#e0a500"/>
+     <path d="M342 186 l-6 8 m14 -4 l-4 9 m14 -7 l-2 9" stroke="#15140f" stroke-width="3"/>
+     <circle cx="318" cy="112" r="6" fill="#15140f"/>
+    </g>
+    <circle cx="258" cy="194" r="7" fill="#15140f"/>
+   </g>
+  </svg>
+  <div class="ticket" id="ticket"><span>Batch publik terdekat</span><b>Memuat jadwal</b></div>
+ </div>
+</div></section>
+<div class="tape" role="presentation"></div>
+
+<section class="band"><div class="wrap">
+ <h2>Satu tempat untuk pelatihan, uji, dan sertifikasi.</h2>
+ <p class="lead">Kami penyedia pelatihan. Uji dan sertifikat resmi dijalankan lembaga mitra yang berizin, dan nama penerbitnya kami cantumkan sebelum Anda membayar.</p>
+ <div class="svc">
+  <div><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM8 7V4h8v3"/></svg><h3>Kelas publik</h3><p>Batch terjadwal di Jogja. Daftar perorangan atau kirim beberapa karyawan sekaligus.</p></div>
+  <div><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6"/></svg><h3>In-house training</h3><p>Trainer datang ke kantor, pabrik, atau proyek Anda. Materi bisa disesuaikan dengan pekerjaan tim.</p></div>
+  <div><svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg><h3>Kelas online</h3><p>Teori lewat Zoom untuk program yang mengizinkan. Praktik dan uji tetap tatap muka bila skemanya mewajibkan.</p></div>
+  <div><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Sertifikasi K3 Kemnaker</h3><p>Pembinaan dan lisensi K3 bersama PJK3 mitra yang ditunjuk Kemnaker RI.</p></div>
+  <div><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/></svg><h3>Sertifikasi BNSP</h3><p>Uji kompetensi bersama LSP mitra berlisensi BNSP, untuk pekerja dan mahasiswa.</p></div>
+  <div><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg><h3>Analisis kebutuhan pelatihan</h3><p>Kami bantu memetakan pelatihan yang wajib dan yang perlu untuk tim Anda, lalu menyusun jadwal setahun.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="program" style="padding-top:0"><div class="wrap">
+ <h2>Katalog program</h2>
+ <p class="lead">Harga di bawah adalah harga per peserta untuk kelas publik. Harga in-house dihitung per batch.</p>
+ <div class="bar">
+  <div class="tabs" id="tabs" role="tablist" aria-label="Kategori"></div>
+ </div>
+ <div class="bar" style="margin-top:0">
+  <input id="q" type="search" placeholder="Cari nama program" aria-label="Cari nama program">
+  <select id="ff" aria-label="Format"><option value="">Semua format</option><option value="of">Offline</option><option value="on">Online</option><option value="bl">Blended</option><option value="ih">In-house</option></select>
+  <select id="fs" aria-label="Urutkan"><option value="">Urutan katalog</option><option value="lo">Harga terendah</option><option value="hi">Harga tertinggi</option></select>
+ </div>
+ <div class="count" id="count"></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band dark" id="alat-berat"><div class="wrap">
+ <h2>Akademi alat berat: operator dan mekanik</h2>
+ <p class="lead">Untuk yang ingin masuk tambang, perkebunan, dan proyek konstruksi. Pilih jalur sesuai pengalaman Anda.</p>
+ <div class="paths" id="paths"></div>
+ <h3 style="margin-top:34px">Materi inti kelas mekanik</h3>
+ <div class="mods"><span>Mesin diesel</span><span>Sistem hidrolik</span><span>Kelistrikan alat berat</span><span>Powertrain</span><span>Undercarriage</span><span>Sistem bahan bakar</span><span>Perawatan berkala</span><span>Troubleshooting</span><span>Membaca manual dan part book</span><span>K3 bengkel</span></div>
+ <p class="meta" style="margin-top:18px">SIO operator diterbitkan Kemnaker RI lewat PJK3 mitra, dan umumnya mensyaratkan pengalaman mengoperasikan unit. Peserta yang belum pernah mengoperasikan unit mulai dari kelas pemula.</p>
+</div></section>
+
+<section class="band" id="jadwal"><div class="wrap">
+ <h2>Jadwal kelas publik</h2>
+ <p class="lead">Contoh jadwal untuk pratinjau. Tanggal asli diumumkan setelah mitra dan tempat pasti.</p>
+ <div class="bar"><select id="jm" aria-label="Bulan"><option value="">Semua bulan</option></select><select id="jf" aria-label="Format jadwal"><option value="">Semua format</option><option value="of">Offline di Jogja</option><option value="on">Online</option><option value="bl">Blended</option></select></div>
+ <div class="scroll"><table class="stack" id="jtab"><thead><tr><th>Tanggal</th><th>Program</th><th>Format</th><th>Tempat</th><th class="n">Biaya</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="in-house" style="background:var(--soft)"><div class="wrap two">
+ <div>
+  <h2>In-house training untuk tim Anda</h2>
+  <p class="lead">Cocok bila peserta banyak, jadwal kerja padat, atau materi perlu memakai alat dan SOP di tempat Anda.</p>
+  <ol class="steps">
+   <li><b>Ceritakan kebutuhan.</b> Program, jumlah peserta, lokasi, dan target waktu.</li>
+   <li><b>Terima penawaran.</b> Rincian biaya per batch, silabus, trainer, dan lembaga penerbit sertifikat.</li>
+   <li><b>Pelaksanaan.</b> Di lokasi Anda, di Jogja, atau online. Kami urus modul, absensi, dan dokumentasi.</li>
+   <li><b>Laporan.</b> Nilai peserta, foto kegiatan, dan sertifikat untuk arsip HR.</li>
+  </ol>
+  <p class="note">In-house bisa di seluruh DIY dan Jawa Tengah. Untuk luar Jawa, biaya perjalanan trainer dihitung terpisah.</p>
+ </div>
+ <form id="fih" novalidate>
+  <h3>Minta penawaran in-house</h3>
+  <label>Program<select id="ihp" required></select></label>
+  <div class="row"><label>Jumlah peserta<input id="ihn" type="number" min="1" max="500" value="15" inputmode="numeric" required></label><label>Format<select id="ihf"><option>Di lokasi kami</option><option>Online</option><option>Di Jogja</option></select></label></div>
+  <div class="calc" id="ihc"></div>
+  <div class="row"><label>Nama perusahaan<input id="ihco" required autocomplete="organization"></label><label>Kota lokasi<input id="ihk" required></label></div>
+  <div class="row"><label>Nama PIC<input id="ihnm" required autocomplete="name"></label><label>Nomor WhatsApp<input id="ihwa" type="tel" required autocomplete="tel" inputmode="tel"></label></div>
+  <label>Perkiraan bulan pelaksanaan<input id="ihm" type="month"></label>
+  <button class="btn y" type="submit">Minta penawaran</button>
+  <div class="ok" id="ihok" role="status"></div>
+ </form>
+</div></section>
+
+<section class="band" id="tentang"><div class="wrap two">
+ <div>
+  <h2>Tentang Sembada Training</h2>
+  <p>Kami penyedia pelatihan kerja yang berkantor di Yogyakarta. Kami menyiapkan kelas, tempat, trainer, dan peserta, lalu bekerja sama dengan lembaga berizin untuk uji dan sertifikat resmi.</p>
+  <p>Jogja punya ratusan ribu mahasiswa dan banyak perusahaan di DIY dan Jawa Tengah bagian selatan yang selama ini harus mengirim karyawan ke Jakarta, Semarang, atau Surabaya. Kami ingin kelas itu ada di sini, dengan harga dan jadwal yang terbuka.</p>
+  <h3 style="margin-top:22px">Yang Anda dapat dari kami</h3>
+  <ul style="padding-left:20px;color:var(--mut)"><li>Harga per program tertulis di situs, bukan hanya lewat WhatsApp.</li><li>Jadwal publik yang bisa dilihat sebelum mendaftar.</li><li>Nama lembaga penerbit sertifikat disebut di tiap program.</li><li>Pilihan publik, in-house, online, atau blended.</li><li>Rekap nilai dan dokumentasi untuk HR perusahaan.</li></ul>
+ </div>
+ <div>
+  <h3>Legalitas</h3>
+  <table class="legal"><tbody>
+   <tr><td>Badan usaha dan NIB</td><td>Dalam proses</td></tr>
+   <tr><td>Tanda Daftar LPK (Disnaker)</td><td>Dalam proses</td></tr>
+   <tr><td>Mitra PJK3 Kemnaker</td><td>Nama mitra menyusul</td></tr>
+   <tr><td>Mitra LSP berlisensi BNSP</td><td>Nama mitra menyusul</td></tr>
+   <tr><td>Alamat kantor</td><td>Yogyakarta, alamat lengkap menyusul</td></tr>
+  </tbody></table>
+  <p class="note" style="margin-top:12px">Sertifikat K3 Kemnaker dan sertifikat kompetensi BNSP diterbitkan oleh lembaga tersebut lewat mitra, bukan oleh Sembada Training.</p>
+  <div class="gal" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+   <div class="ph" style="background-image:url(img/galeri-1.jpg)">Foto kelas menyusul</div>
+   <div class="ph" style="background-image:url(img/galeri-2.jpg)">Foto praktik menyusul</div>
+   <div class="ph" style="background-image:url(img/galeri-3.jpg)">Foto workshop menyusul</div>
+   <div class="ph" style="background-image:url(img/galeri-4.jpg)">Foto in-house menyusul</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band dark" id="mitra"><div class="wrap two">
+ <div>
+  <h2>Mari bekerja sama</h2>
+  <p class="lead">Kami mencari trainer, PJK3, LSP, bengkel, dan pemilik unit alat berat di Jogja dan sekitarnya.</p>
+  <div class="mitra" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+   <div><b>Trainer dan asesor</b>Mengajar sesuai keahlian, dibayar per hari atau per batch.</div>
+   <div><b>PJK3 dan LSP</b>Kami membawa peserta dan tempat, Anda menjalankan pembinaan dan uji.</div>
+   <div><b>Bengkel dan pemilik unit</b>Tempat praktik mekanik dan jam terbang operator.</div>
+   <div><b>Kampus dan perusahaan</b>Kelas sertifikasi untuk mahasiswa atau karyawan.</div>
+  </div>
+ </div>
+ <form id="fmt" novalidate style="color:var(--ink)">
+  <h3>Daftar sebagai mitra</h3>
+  <div class="row"><label>Nama<input id="mtn" required autocomplete="name"></label><label>Nomor WhatsApp<input id="mtw" type="tel" required inputmode="tel"></label></div>
+  <label>Jenis mitra<select id="mtj"><option>Trainer atau asesor</option><option>PJK3</option><option>LSP</option><option>Bengkel atau pemilik unit</option><option>Kampus atau perusahaan</option></select></label>
+  <label>Bidang keahlian atau skema<input id="mtb" placeholder="Misalnya AK3U, operator forklift, digital marketing"></label>
+  <label>Ceritakan singkat<textarea id="mtc" rows="3"></textarea></label>
+  <button class="btn y" type="submit">Kirim</button>
+  <div class="ok" id="mtok" role="status"></div>
+ </form>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap" style="max-width:860px">
+ <h2>Pertanyaan yang sering diajukan</h2>
+ <details><summary>Siapa yang menerbitkan sertifikat?</summary><p>Tergantung programnya. Sertifikat dan lisensi K3 serta SIO diterbitkan Kemnaker RI lewat PJK3 mitra. Sertifikat kompetensi diterbitkan BNSP lewat LSP mitra. Kelas keterampilan biasa mendapat sertifikat pelatihan dari kami. Penerbitnya tertulis di tiap program.</p></details>
+ <details><summary>Apa beda kelas publik dan in-house?</summary><p>Kelas publik punya jadwal tetap dan biaya per peserta, peserta datang dari banyak perusahaan. In-house khusus untuk satu perusahaan, waktunya disesuaikan, dan biaya dihitung per batch.</p></details>
+ <details><summary>Apakah semua program bisa online?</summary><p>Tidak. Teori banyak program bisa lewat Zoom, tetapi praktik unit, praktik P3K, dan sebagian uji kompetensi wajib tatap muka. Format yang tersedia tertulis di tiap program.</p></details>
+ <details><summary>Saya belum pernah mengoperasikan alat berat. Bisa langsung ikut SIO?</summary><p>Umumnya tidak. SIO ditujukan untuk operator yang sudah berpengalaman. Mulailah dari kelas pemula untuk jam terbang, lalu lanjut ke pelatihan SIO.</p></details>
+ <details><summary>Apakah biaya sudah termasuk penginapan?</summary><p>Kelas publik di Jogja tidak termasuk penginapan, kecuali kelas mekanik bulanan yang menyediakan mess. Kami bisa merekomendasikan penginapan dekat lokasi.</p></details>
+ <details><summary>Bagaimana jika peserta tidak lulus uji?</summary><p>Ketentuan uji ulang mengikuti lembaga penerbit sertifikat. Kami jelaskan biayanya sebelum Anda mendaftar.</p></details>
+ <details><summary>Apakah bisa dicicil atau dibayar perusahaan?</summary><p>Perusahaan bisa membayar lewat invoice. Untuk peserta perorangan, skema pembayaran bertahap diumumkan per program.</p></details>
+ <details><summary>Apakah ada harga khusus mahasiswa?</summary><p>Ada rencana harga kampus untuk kelas sertifikasi BNSP bila didaftarkan berkelompok lewat kampus atau himpunan. Rinciannya menyusul.</p></details>
+</div></section>
+
+<section class="band" id="kontak" style="background:var(--soft)"><div class="wrap two" id="daftar">
+ <div>
+  <h2>Daftar kelas</h2>
+  <p class="lead">Isi formulir, lalu tim kami menghubungi lewat WhatsApp untuk konfirmasi kursi dan pembayaran.</p>
+  <table class="legal"><tbody>
+   <tr><td>Kantor</td><td>Yogyakarta, alamat menyusul</td></tr>
+   <tr><td>WhatsApp</td><td>Menyusul</td></tr>
+   <tr><td>Email</td><td>Menyusul</td></tr>
+   <tr><td>Jam layanan</td><td>Senin sampai Jumat 08.00–16.00, Sabtu 08.00–12.00 WIB</td></tr>
+  </tbody></table>
+ </div>
+ <form id="fdf" novalidate>
+  <h3>Formulir pendaftaran</h3>
+  <label>Program<select id="dfp" required></select></label>
+  <label>Jadwal<select id="dfj"></select></label>
+  <div class="row"><label>Nama lengkap<input id="dfn" required autocomplete="name"></label><label>Nomor WhatsApp<input id="dfw" type="tel" required autocomplete="tel" inputmode="tel"></label></div>
+  <div class="row"><label>Email<input id="dfe" type="email" autocomplete="email"></label><label>Mendaftar sebagai<select id="dft"><option>Perorangan</option><option>Utusan perusahaan</option><option>Mahasiswa</option></select></label></div>
+  <label>Instansi atau kampus<input id="dfi" autocomplete="organization"></label>
+  <button class="btn y" type="submit">Daftar</button>
+  <div class="ok" id="dfok" role="status"></div>
+ </form>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <div class="fg">
+  <div><a class="logo" href="#beranda" style="color:#fff"><i><svg width="20" height="20" viewBox="0 0 32 32"><path d="M4 24h24v4H4zM9 10h14l3 11H6z" fill="#15140f"/></svg></i>Sembada Training</a><p style="margin-top:12px">Pelatihan dan sertifikasi kerja berbasis Yogyakarta, bersama lembaga mitra berizin.</p></div>
+  <div><h3>Program</h3><a href="#program">K3 Kemnaker dan BNSP</a><a href="#alat-berat">Operator alat berat</a><a href="#alat-berat">Mekanik alat berat</a><a href="#program">Korporat dan mahasiswa</a></div>
+  <div><h3>Layanan</h3><a href="#jadwal">Jadwal publik</a><a href="#in-house">In-house</a><a href="#mitra">Kemitraan</a><a href="#faq">FAQ</a></div>
+  <div><h3>Kontak</h3><p>Yogyakarta<br>WhatsApp dan email menyusul</p></div>
+ </div>
+ <div class="fine">Halaman pratinjau, pendaftaran belum dibuka. Nama usaha, jadwal, dan alamat masih contoh. Harga disusun dari harga lembaga pelatihan lain yang terbit di internet pada Desember 2026.</div>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dlgt"><div class="dh"><button class="x" id="dlgx" aria-label="Tutup">×</button><div class="cat" id="dlgc"></div><h2 id="dlgt" style="font-size:28px;margin:4px 0 0"></h2></div><div class="db" id="dlgb"></div></dialog>
+
+<script>
+{
+const CAT={k3:'K3 Kemnaker dan BNSP',op:'Operator dan SIO',mk:'Mekanik alat berat',kp:'Korporat dan HR',mh:'Mahasiswa dan keterampilan'};
+const FMT={of:'Offline',on:'Online',bl:'Blended',ih:'In-house'};
+const K='Sertifikat dan lisensi Kemnaker RI lewat PJK3 mitra',B='Sertifikat kompetensi BNSP lewat LSP mitra',L='Sertifikat pelatihan Sembada Training',SIO='SIO dari Kemnaker RI lewat PJK3 mitra';
+const P=[
+{id:'ak3u',c:'k3',n:'Ahli K3 Umum (AK3U) Kemnaker',d:'12 hari',f:['of','bl','ih'],s:K,p:4500000,pc:6000000,m:['Dasar hukum K3','SMK3 dan audit','Identifikasi bahaya dan penilaian risiko','K3 mekanik, listrik, kebakaran, konstruksi','Hiperkes dan ergonomi','Praktik dan ujian'],r:'Minimal S1 dengan pengalaman kerja 2 tahun, atau D3 dengan 4 tahun. Ketentuan pasti mengikuti PJK3 mitra.'},
+{id:'ak3ub',c:'k3',n:'Ahli K3 Umum skema BNSP',d:'3 hari',f:['of','on','ih'],s:B,p:3650000,m:['Peraturan K3','Penerapan SMK3','HIRADC','Uji kompetensi'],r:'Pendidikan dan pengalaman mengikuti skema LSP.'},
+{id:'p3k',c:'k3',n:'Petugas P3K di tempat kerja',d:'4 hari',f:['of','ih'],s:K,p:5000000,m:['Anatomi dasar','Penilaian korban','Bantuan hidup dasar','Perdarahan, patah tulang, luka bakar','Praktik dan ujian'],r:'Pekerja yang ditunjuk perusahaan.'},
+{id:'muda',c:'k3',n:'Ahli Muda K3 Konstruksi',d:'5 hari',f:['of','bl','ih'],s:B,p:5750000,m:['Regulasi K3 konstruksi','RKK dan IBPRP','Pengendalian risiko pekerjaan','Uji kompetensi'],r:'Pendidikan dan pengalaman konstruksi sesuai skema.'},
+{id:'smk3',c:'k3',n:'Auditor SMK3',d:'4 hari',f:['of','on','ih'],s:B,p:4750000,m:['PP 50 Tahun 2012','Kriteria audit SMK3','Teknik audit','Pelaporan temuan'],r:'Memahami dasar K3.'},
+{id:'tkbt',c:'k3',n:'Tenaga Kerja Bangunan Tinggi (TKBT)',d:'4 hari',f:['of','ih'],s:K,p:6500000,m:['Regulasi kerja di ketinggian','Alat pelindung jatuh','Teknik akses','Praktik dan penyelamatan'],r:'Sehat jasmani, tidak takut ketinggian.'},
+{id:'rt',c:'k3',n:'Petugas K3 Ruang Terbatas',d:'3 hari',f:['of','ih'],s:K,p:5200000,m:['Bahaya ruang terbatas','Izin kerja','Pengukuran gas','Penyelamatan'],r:'Pekerja yang bertugas di ruang terbatas.'},
+{id:'agt',c:'k3',n:'Ahli Gas Tester (AGT)',d:'3 hari',f:['of','ih'],s:K,p:3250000,m:['Sifat gas berbahaya','Alat ukur gas','Kalibrasi','Praktik pengukuran'],r:'Pekerja migas, kimia, atau ruang terbatas.'},
+{id:'lis',c:'k3',n:'K3 Teknisi Listrik',d:'5 hari',f:['of','ih'],s:K,p:9500000,m:['Regulasi K3 listrik','Bahaya listrik','Instalasi dan proteksi','LOTO'],r:'Latar teknik listrik.'},
+{id:'hipp',c:'k3',n:'Hiperkes untuk perawat dan bidan',d:'6 hari',f:['of','bl'],s:K,p:1395000,m:['Higiene industri','Kesehatan kerja','Gizi kerja','Penyakit akibat kerja'],r:'Perawat atau bidan.'},
+{id:'hipd',c:'k3',n:'Hiperkes untuk dokter perusahaan',d:'6 hari',f:['of','bl'],s:K,p:1595000,m:['Higiene industri','Kedokteran kerja','Pemeriksaan kesehatan kerja','Penyakit akibat kerja'],r:'Dokter.'},
+{id:'inv',c:'k3',n:'Investigasi kecelakaan kerja',d:'2 hari',f:['of','on','ih'],s:L,p:3750000,m:['Teori penyebab kecelakaan','Pengumpulan bukti','Analisis akar masalah','Laporan dan tindakan perbaikan'],r:'Petugas K3 atau supervisor.'},
+{id:'csms',c:'k3',n:'CSMS untuk kontraktor',d:'2 hari',f:['of','on','ih'],s:L,p:3000000,m:['Konsep CSMS','Prakualifikasi','Penilaian kinerja K3 kontraktor','Dokumen'],r:'Tim HSE dan pengadaan.'},
+{id:'fork',c:'op',n:'Operator forklift kelas II',d:'4 hari',f:['of','ih'],s:SIO,p:5000000,m:['Regulasi PAA','Pemeriksaan harian','Stabilitas dan beban','Praktik unit'],r:'Sudah bisa mengoperasikan forklift. Minimal SMP, sehat, usia 20 tahun ke atas.'},
+{id:'exc',c:'op',n:'Operator excavator (SIO)',d:'4 hari',f:['of','ih'],s:SIO,p:5500000,m:['Regulasi alat berat','Komponen dan pemeriksaan','Teknik penggalian dan loading','Praktik unit dan ujian'],r:'Operator berpengalaman. Pemula ikut kelas pemula dulu.'},
+{id:'excp',c:'op',n:'Operator excavator pemula',d:'Jam terbang sesuai paket',f:['of'],s:L,p:0,m:['Pengenalan unit','Kontrol dan tuas','Latihan gerak dasar','Latihan menggali di lapangan'],r:'Belum pernah mengoperasikan unit. Usia 18 tahun ke atas.'},
+{id:'crn',c:'op',n:'Operator crane kelas III',d:'4 hari',f:['of','ih'],s:SIO,p:5500000,m:['Regulasi PAA','Load chart','Rigging dan isyarat','Praktik unit'],r:'Berpengalaman mengoperasikan crane.'},
+{id:'scf',c:'op',n:'Teknisi perancah (scaffolding)',d:'4 hari',f:['of','ih'],s:K,p:5500000,m:['Jenis perancah','Perakitan dan pembongkaran','Inspeksi dan tag','Praktik'],r:'Pekerja konstruksi.'},
+{id:'wld',c:'op',n:'Juru las (welder) skema BNSP',d:'5 hari',f:['of'],s:B,p:5000000,m:['K3 pengelasan','Teknik las fillet dan plate','Membaca simbol las','Uji praktik'],r:'Sudah bisa mengelas dasar.'},
+{id:'blr',c:'op',n:'Operator boiler kelas II',d:'5 hari',f:['of','ih'],s:SIO,p:6500000,m:['Regulasi PUBT','Prinsip kerja boiler','Pengoperasian dan perawatan','Ujian'],r:'Pengalaman di ruang boiler.'},
+{id:'bmc',c:'mk',n:'Basic Mechanic Course (reguler)',d:'1 bulan, dengan mess',f:['of'],s:L+' dan K3 dasar',p:6500000,m:['Mesin diesel','Hidrolik','Kelistrikan','Powertrain dan undercarriage','Perawatan berkala','Kunjungan bengkel'],r:'Lulusan SMA, SMK, atau D3. Usia 18 sampai 30 tahun.'},
+{id:'bmco',c:'mk',n:'Basic Mechanic Course online',d:'4 minggu',f:['on'],s:L,p:0,m:['Teori mesin diesel','Hidrolik','Kelistrikan','Troubleshooting dari kasus'],r:'Pengalaman kerja minimal 1 tahun di bidang alat berat atau otomotif.'},
+{id:'mkm',c:'mk',n:'Mekanik mahir dengan magang',d:'5,5 bulan (2,5 bulan kelas, 3 bulan magang)',f:['of'],s:L,p:10000000,m:['Seluruh materi BMC','Diagnosa lanjutan','Overhaul komponen','Magang di bengkel mitra'],r:'Lulusan SMA, SMK, atau D3.'},
+{id:'lead',c:'kp',n:'Leadership untuk supervisor',d:'2 hari',f:['of','on','ih'],s:L,p:5500000,m:['Peran supervisor','Delegasi','Coaching dan feedback','Mengelola konflik'],r:'Supervisor dan calon supervisor.'},
+{id:'tot',c:'kp',n:'Training of Trainers (TOT) BNSP',d:'5 hari',f:['of','bl','ih'],s:B,p:6200000,m:['Merancang program','Metode mengajar orang dewasa','Evaluasi pelatihan','Praktik mengajar dan uji'],r:'Trainer internal atau calon trainer.'},
+{id:'iso',c:'kp',n:'Internal audit ISO 9001',d:'2 hari',f:['of','on','ih'],s:L,p:5500000,m:['Klausul ISO 9001','Perencanaan audit','Teknik bertanya','Laporan ketidaksesuaian'],r:'Tim mutu dan calon auditor internal.'},
+{id:'pph',c:'kp',n:'Perpajakan PPh 21 terbaru',d:'1 hari',f:['of','on','ih'],s:L,p:3500000,m:['Objek dan tarif PPh 21','Perhitungan TER','Pelaporan','Studi kasus payroll'],r:'Staf payroll, HR, dan keuangan.'},
+{id:'abk',c:'kp',n:'Analisis beban kerja',d:'2 hari',f:['of','on','ih'],s:L,p:5500000,m:['Metode ABK','Pengumpulan data','Menghitung kebutuhan pegawai','Rekomendasi'],r:'HR dan manajer.'},
+{id:'pdp',c:'kp',n:'Pelindungan Data Pribadi',d:'2 hari',f:['of','on','ih'],s:L,p:5950000,m:['UU 27 Tahun 2022','Peran pengendali dan prosesor','Penilaian dampak','Respons kebocoran'],r:'Legal, IT, dan HR.'},
+{id:'dm',c:'mh',n:'Digital marketing skema BNSP',d:'3 hari',f:['on','of'],s:B,p:3500000,m:['Strategi konten','Iklan berbayar','Analitik','Uji kompetensi'],r:'Mahasiswa atau umum.'},
+{id:'adm',c:'mh',n:'Administrasi perkantoran skema BNSP',d:'3 hari',f:['of','on'],s:B,p:5000000,m:['Korespondensi','Kearsipan','Aplikasi perkantoran','Uji kompetensi'],r:'Mahasiswa atau umum.'},
+{id:'web',c:'mh',n:'Junior web developer skema BNSP',d:'Sesuai skema LSP',f:['of','bl'],s:B,p:0,m:['HTML, CSS, JavaScript','Basis data','Membangun aplikasi web','Uji kompetensi'],r:'Mahasiswa TI atau yang sudah bisa membuat web.'},
+{id:'brv',c:'mh',n:'Brevet pajak A dan B',d:'Sesuai paket',f:['of','on'],s:L,p:2000000,m:['KUP','PPh orang pribadi dan badan','PPN','Praktik pelaporan'],r:'Mahasiswa atau umum.'},
+{id:'dsg',c:'mh',n:'Desain grafis dasar',d:'Sesuai paket',f:['of'],s:L,p:350000,m:['Prinsip desain','Tipografi dan warna','Aplikasi desain','Proyek portofolio'],r:'Umum.'},
+{id:'off',c:'mh',n:'Microsoft Office (privat)',d:'Sesuai paket',f:['of','on'],s:L,p:600000,m:['Word','Excel','PowerPoint','Tugas praktik'],r:'Umum.'}
+];
+const J=[['2027-01-11','2027-01-23','ak3u','of'],['2027-01-19','2027-01-21','ak3ub','on'],['2027-01-25','2027-01-28','fork','of'],['2027-02-01','2027-02-04','exc','of'],['2027-02-01','2027-03-01','bmc','of'],['2027-02-08','2027-02-11','p3k','of'],['2027-02-13','2027-02-15','dm','on'],['2027-02-22','2027-02-26','tot','bl'],['2027-03-01','2027-03-02','pph','on'],['2027-03-08','2027-03-20','ak3u','of'],['2027-03-15','2027-03-18','scf','of'],['2027-03-24','2027-03-25','lead','of']];
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>n?'Rp'+n.toLocaleString('id-ID'):'Harga menyusul';
+const BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return{y,m,d}};
+const rng=(a,b)=>{a=pd(a);b=pd(b);return a.m===b.m?`${a.d}–${b.d} ${BLN[b.m-1]} ${b.y}`:`${a.d} ${BLN[a.m-1]}–${b.d} ${BLN[b.m-1]} ${b.y}`};
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+let cat='',q='',ff='',fs='';
+$('#fcount').textContent=P.length+' program';
+$('#tabs').innerHTML=[['','Semua'],...Object.entries(CAT)].map(([k,v])=>`<button class="tab${k===''?' on':''}" role="tab" data-c="${k}">${v}</button>`).join('');
+$('#hchips').innerHTML=Object.entries(CAT).map(([k,v])=>`<button class="chip" type="button" data-c="${k}">${v}</button>`).join('');
+function render(){
+ let L2=P.filter(p=>(!cat||p.c===cat)&&(!ff||p.f.includes(ff))&&(!q||(p.n+' '+CAT[p.c]+' '+p.m.join(' ')).toLowerCase().includes(q)));
+ if(fs)L2=[...L2].sort((a,b)=>((a.p||9e9)-(b.p||9e9))*(fs==='hi'?-1:1)).filter(p=>fs==='lo'||p.p);
+ $('#count').textContent=L2.length+' program ditampilkan';
+ $('#grid').innerHTML=L2.length?L2.map(p=>`<article class="card"><div class="cat">${CAT[p.c]}</div><h3>${esc(p.n)}</h3><div class="meta">${esc(p.d)}</div><div class="tags">${p.f.map(f=>`<span class="tag">${FMT[f]}</span>`).join('')}</div><div class="meta">${esc(p.s)}</div><div class="price">${rp(p.p)}${p.p?' <small>per peserta</small>':''}</div><div class="act"><button class="btn o" data-d="${p.id}">Detail</button><a class="btn" href="#daftar" data-r="${p.id}">Daftar</a></div></article>`).join(''):'<div class="empty">Belum ada program yang cocok. Coba kata lain atau pilih Semua.</div>';
+ for(const t of document.querySelectorAll('.tab'))t.classList.toggle('on',t.dataset.c===cat);
+ for(const t of document.querySelectorAll('.chip'))t.classList.toggle('on',t.dataset.c===cat);
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-c]');if(t){cat=t.dataset.c;render();if(t.classList.contains('chip'))$('#program').scrollIntoView();}
+ const d=e.target.closest('[data-d]');if(d)openD(d.dataset.d);
+ const r=e.target.closest('[data-r]');if(r){$('#dfp').value=r.dataset.r;fillJ();if($('#dlg').open)$('#dlg').close();}
+});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+$('#ff').addEventListener('change',e=>{ff=e.target.value;render()});
+$('#fs').addEventListener('change',e=>{fs=e.target.value;render()});
+$('#hsearch').addEventListener('submit',e=>{e.preventDefault();q=$('#hq').value.trim().toLowerCase();$('#q').value=$('#hq').value;cat='';render();$('#program').scrollIntoView()});
+function openD(id){const p=byId[id];const js=J.filter(j=>j[2]===id);
+ $('#dlgc').textContent=CAT[p.c];$('#dlgt').textContent=p.n;
+ $('#dlgb').innerHTML=`<p><b>${rp(p.p)}</b>${p.p?' per peserta, kelas publik':''}${p.pc?`. Utusan perusahaan ${rp(p.pc)}`:''}.</p><p class="meta">${esc(p.d)} · ${p.f.map(f=>FMT[f]).join(', ')}</p><h3>Materi</h3><ul>${p.m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Syarat peserta</h3><p>${esc(p.r)}</p><h3>Sertifikat</h3><p>${esc(p.s)}.</p><h3>Jadwal</h3><p>${js.length?js.map(j=>rng(j[0],j[1])+' ('+FMT[j[3]]+')').join('<br>'):'Belum ada jadwal publik. Bisa diadakan sebagai in-house.'}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn y" href="#daftar" data-r="${p.id}">Daftar kelas ini</a><a class="btn o" href="#in-house" data-ih="${p.id}">Minta in-house</a></div>`;
+ $('#dlg').showModal();}
+$('#dlgx').onclick=()=>$('#dlg').close();
+$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close();const h=e.target.closest('[data-ih]');if(h){$('#ihp').value=h.dataset.ih;calc();$('#dlg').close();}});
+// paths
+const PA=[['Belum pernah pegang unit','Operator pemula',['Kelas operator excavator pemula untuk jam terbang','Lanjut ke pelatihan SIO setelah cukup pengalaman','Ikut uji SIO lewat PJK3 mitra'],'excp'],
+['Lulusan SMA, SMK, atau D3','Mekanik alat berat',['Basic Mechanic Course 1 bulan dengan mess','Pilih lanjut ke program mekanik mahir dengan magang','Bantuan menyusun lamaran ke perusahaan alat berat'],'bmc'],
+['Sudah bekerja di lapangan','Operator dan mekanik berpengalaman',['SIO excavator, forklift, atau crane','BMC online 4 minggu untuk mekanik','In-house untuk satu tim di lokasi proyek'],'exc']];
+$('#paths').innerHTML=PA.map(([w,t,s,id])=>`<div class="path"><div class="who">${w}</div><h3>${t}</h3><ol>${s.map(x=>`<li>${x}</li>`).join('')}</ol><div class="price">${byId[id].p?'mulai '+rp(byId[id].p):'Harga menyusul'}</div><button class="btn y" data-d="${id}">Lihat program</button></div>`).join('');
+// jadwal
+const months=[...new Set(J.map(j=>j[0].slice(0,7)))];
+$('#jm').innerHTML+=months.map(m=>{const{y,m:mm}=pd(m+'-01');return`<option value="${m}">${BL[mm-1]} ${y}</option>`}).join('');
+function renderJ(){const m=$('#jm').value,f=$('#jf').value;
+ const rows=J.filter(j=>(!m||j[0].startsWith(m))&&(!f||j[3]===f));
+ $('#jtab').tBodies[0].innerHTML=rows.length?rows.map(j=>{const p=byId[j[2]];return`<tr><td style="white-space:nowrap">${rng(j[0],j[1])}</td><td>${esc(p.n)}</td><td>${FMT[j[3]]}</td><td>${j[3]==='on'?'Zoom':'Yogyakarta'}</td><td class="n">${rp(p.p)}</td><td><span class="st">Contoh</span></td><td><a href="#daftar" data-r="${p.id}" data-j="${j[0]}">Daftar</a></td></tr>`}).join(''):'<tr><td colspan="7">Belum ada jadwal untuk pilihan ini.</td></tr>';}
+$('#jm').onchange=renderJ;$('#jf').onchange=renderJ;
+const nx=J[0],np=byId[nx[2]];$('#ticket').innerHTML=`<span>Batch publik terdekat (contoh)</span><b>${esc(np.n)}</b>${rng(nx[0],nx[1])} · Yogyakarta`;
+// forms
+const opts=P.map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join('');
+$('#dfp').innerHTML=opts;$('#ihp').innerHTML=opts;$('#ihp').value='ak3u';
+function fillJ(){const js=J.filter(j=>j[2]===$('#dfp').value);$('#dfj').innerHTML=(js.length?js.map(j=>`<option>${rng(j[0],j[1])} (${FMT[j[3]]})</option>`).join(''):'')+'<option>Kabari saya saat ada jadwal</option>';}
+$('#dfp').onchange=fillJ;fillJ();
+document.addEventListener('click',e=>{const a=e.target.closest('[data-j]');if(a){const j=J.find(x=>x[0]===a.dataset.j&&x[2]===a.dataset.r);if(j)$('#dfj').value=`${rng(j[0],j[1])} (${FMT[j[3]]})`;}});
+function calc(){const p=byId[$('#ihp').value],n=Math.max(1,+$('#ihn').value||1);
+ $('#ihc').innerHTML=p.p?`Jika ${n} peserta ikut kelas publik: <b>${rp(p.p*n)}</b><br><span class="note">Penawaran in-house dihitung per batch dan dikirim terpisah.</span>`:'<span class="note">Harga program ini menyusul. Penawaran in-house dikirim terpisah.</span>';}
+$('#ihp').onchange=calc;$('#ihn').oninput=calc;calc();
+function done(form,box,lines){form.addEventListener('submit',e=>{e.preventDefault();
+ const bad=[...form.querySelectorAll('[required]')].filter(i=>!i.value.trim());
+ if(bad.length){box.className='ok show';box.textContent='Lengkapi dulu: '+bad.map(i=>i.closest('label').firstChild.textContent.trim()).join(', ')+'.';bad[0].focus();return;}
+ const t=lines();box.className='ok show';box.innerHTML='<b>Ini halaman pratinjau, jadi data belum terkirim ke mana pun.</b> Ringkasan yang nanti diterima tim:<pre></pre><button class="btn o" type="button">Salin ringkasan</button> <span class="note"></span>';
+ box.querySelector('pre').textContent=t;const n=box.querySelector('.note');
+ box.querySelector('button').onclick=()=>navigator.clipboard.writeText(t).then(()=>n.textContent='Tersalin.').catch(()=>n.textContent='Tidak bisa menyalin di sini, silakan blok teksnya.');});}
+const v=id=>$(id).value.trim();
+done($('#fdf'),$('#dfok'),()=>`Pendaftaran kelas\nProgram: ${byId[v('#dfp')].n}\nJadwal: ${v('#dfj')}\nNama: ${v('#dfn')}\nWhatsApp: ${v('#dfw')}\nEmail: ${v('#dfe')||'-'}\nSebagai: ${v('#dft')}\nInstansi: ${v('#dfi')||'-'}`);
+done($('#fih'),$('#ihok'),()=>`Permintaan in-house\nProgram: ${byId[v('#ihp')].n}\nPeserta: ${v('#ihn')}\nFormat: ${v('#ihf')}\nPerusahaan: ${v('#ihco')}\nKota: ${v('#ihk')}\nPIC: ${v('#ihnm')} (${v('#ihwa')})\nBulan: ${v('#ihm')||'-'}`);
+done($('#fmt'),$('#mtok'),()=>`Calon mitra\nNama: ${v('#mtn')}\nWhatsApp: ${v('#mtw')}\nJenis: ${v('#mtj')}\nBidang: ${v('#mtb')||'-'}\nCatatan: ${v('#mtc')||'-'}`);
+// menu
+const bg=$('#burger'),mn=$('#menu');bg.onclick=()=>{const o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+mn.addEventListener('click',e=>{if(e.target.closest('a')){mn.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+render();renderJ();
+}
+</script>
+</body>
+</html>
